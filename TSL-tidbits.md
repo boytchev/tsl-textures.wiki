@@ -40,7 +40,7 @@ calculate.setLayout( {
 ***
 # Math calculations
 
-## No `mod`
+## Where is `mod`
 
 There is no `mod` function. It can be implemented by user-defined function:
 ```
@@ -65,7 +65,7 @@ a.mul(b)
 ***
 # TSL variables
 
-## The purpose of `.toVar()` and `.assign()`
+## `.toVar()` and `.assign()`
 
 A complex expression in TSL is like a *tree* that is evaluated whenever it is used. For example, this code:
 ```

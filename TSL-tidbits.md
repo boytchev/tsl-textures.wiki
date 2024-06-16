@@ -37,7 +37,7 @@ calculate.setLayout( {
 
 ## Function names
 
-Avoid giving names of custom functions that are the same as the reserved words and keywords in both WebGL2 and WebGPU shading languages. For example, do not name custon functions like *fn* or *name*.
+Avoid giving names of custom functions that are the same as the reserved words and keywords in both WebGL2 and WebGPU shading languages. For example, do not name custom functions like *fn* or *name*.
 
 ```js
 // do not do this

@@ -7,7 +7,7 @@ Disclaimer: This is a live projection of hypotheses based on experiments, some o
 <!------------------------>
 ***
 
-# Defining TSL functions
+# TSL functions
 
 ## Defining a function
 

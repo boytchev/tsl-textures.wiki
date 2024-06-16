@@ -2,16 +2,9 @@
 
 Learning TSL by guessing how things are done is tediously amazing and amazingly tedious activity. This Wiki contains small pieces of knowledge, that I have gathered while exploring TSL. Note: as this is a live projection of experimental results, some of the tidbits might be wrong, and outdated.
 
-#### Contents
-* [Defining a function](#defining-a-function)
-* [Function layout](#function-layout)
-* [No `mod`](#no-mod)
-* [Mathematical functions as functions and as methods](#mathematical-functions-as-functions-and-as-methods)
-* [The purpose of `.toVar()` and `.assign()`](#the-purpose-of-tovar-and-assign)
 
 
 ***
-
 ## Defining a function
 
 The general template for a TSL function called *calculate* with parameters *a*, *b* and *c* is:
@@ -22,6 +15,9 @@ const calculate = tslFn( ( [a,b,c] ) => {
 } );
 ```
 
+
+
+***
 ## Function layout
 
 When a function is used before it is processed, TSL needs its description.  For example, a function called *calculate* with parameters 3d vectors *a* and *b* and float *c* , that returns a 2D vector is describes like this:
@@ -37,6 +33,9 @@ calculate.setLayout( {
 } );
 ```
 
+
+
+***
 ## No `mod`
 
 There is no `mod` function. It can be implemented by user-defined function:
@@ -46,6 +45,9 @@ const mod = tslFn( ([ x, y ]) => {
 } );
 ```
 
+
+
+***
 ## Mathematical functions as functions and as methods
 
 Mathematical functions can be used as functions, like this:
@@ -57,6 +59,9 @@ But they can also be used as methods of nodes:
 a.mul(b)
 ```
 
+
+
+***
 ## The purpose of `.toVar()` and `.assign()`
 
 A complex expression in TSL is like a *tree* that is evaluated whenever it is used. For example, this code:

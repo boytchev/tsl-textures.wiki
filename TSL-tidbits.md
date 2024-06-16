@@ -49,13 +49,13 @@ const mod = tslFn( ([ x, y ]) => {
 } );
 ```
 
-## Mathematical functions as functions and as methods
+## Math as functions and as methods
 
-Mathematical functions can be used as functions, like this:
+Math can be used as functions, like this:
 ```
 mul(a,b)
 ```
-But they can also be used as methods of nodes:
+But they can also be used as methods:
 ```
 a.mul(b)
 ```

@@ -139,3 +139,41 @@ Another reason to use `.assign()` is when an element of a variable will be modif
 k = vec2(a,b).toVar();
 k.x = exp(c);
 ```
+
+
+
+<!------------------------>
+***
+# TSL data
+
+## How to pass small arrays from JS to GPU?
+
+Small arrays can be passed via uniform buffers. Their combined size is around 64k. The following example passes an array of two colors to be used by a TSL function:
+
+```js
+var colorGradient = uniforms( [new Color('red'),new Color('blue')] );
+
+var colorize = tslFn( ( ) => {
+   var color1 = colorGradient.element(0);
+   var color2 = colorGradient.element(1);
+   return mix( color1, color2, 0.5);
+} );
+```
+
+## How to pass big arrays from JS to GPU?
+
+Big arrays can be passed via storage buffers. Their combined size is at least 128M. The following example passes an array of two colors to be used by a TSL function:
+
+```js
+var count = 2;
+var array = [1,0,0, 0,0,1];
+var arrayBuffer = new StorageInstancedBufferAttribute( new Float32Array( array ), 3 );
+var colorGradient = storageObject( arrayBuffer, 'vec3', count );
+
+var colorize = tslFn( ( ) => {
+   var color1 = colorGradient.element(0);
+   var color2 = colorGradient.element(1);
+   return mix( color1, color2, 0.5);
+} );
+```
+

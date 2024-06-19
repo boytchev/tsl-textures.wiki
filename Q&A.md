@@ -1,6 +1,4 @@
-Learning TSL by guessing how things are done is tediously amazing and amazingly tedious activity. This Wiki contains small pieces of knowledge, that I have gathered while exploring TSL.
-
-Disclaimer: This is a live projection of hypotheses based on experiments, some of the tidbits might be wrong or outdated.
+Learning TSL by guessing how things are supposed to work is tediously amazing and amazingly tedious. This Wiki contains small pieces of knowledge, that I have gathered while exploring TSL. Disclaimer: This is a live projection of what I know, it might be wrong or outdated.
 
 
 
@@ -9,7 +7,7 @@ Disclaimer: This is a live projection of hypotheses based on experiments, some o
 
 # TSL functions
 
-## Defining a function
+## How to define a TSL function?
 
 The general template for a TSL function called *calculate* with parameters *a*, *b* and *c* is:
 
@@ -19,9 +17,9 @@ const calculate = tslFn( ( [a,b,c] ) => {
 } );
 ```
 
-## Function layout
+## What is TSL function layout?
 
-When a function is used before it is processed, TSL needs its description.  For example, a function called *calculate* with parameters 3d vectors *a* and *b* and float *c* , that returns a 2D vector is describes like this:
+When a function is used before it is processed, TSL needs its description (similar to header files in C/C++).  For example, a function called *calculate* with parameters 3d vectors *a* and *b* and float *c* , that returns a 2D vector has this layout:
 
 ```js
 calculate.setLayout( {
@@ -35,7 +33,7 @@ calculate.setLayout( {
 } );
 ```
 
-## Function names
+## What names to use for TSL functions?
 
 Avoid giving names of custom functions that are the same as the reserved words and keywords in both WebGL2 and WebGPU shading languages. For example, do not name custom functions like *fn* or *name*.
 
@@ -51,12 +49,21 @@ const main = tslFn( ( [a,b] ) => {
 } );
 ```
 
+## When is a TSL function executed?
+
+A TSL function is just a constructor of a description of a GPU function. Thus, the TSL function is run once, then the description is compiled once into a GPU function, and the GPU function is executed numerous times. Most likely a TSL function can be re-executed, this should generate a new description of a GPU function.
+
+(TSL function)<sup>1</sup> &rarr; (Node structure of the function)<sup>1</sup> &rarr; (GPU function)<sup>n</sup>
+
+
+
+
 <!------------------------>
 
 ***
 # Math calculations
 
-## Where is `mod`
+## Where is `mod`?
 
 There is no `mod` function. It can be implemented by user-defined function:
 
@@ -66,9 +73,9 @@ const mod = tslFn( ([ x, y ]) => {
 } );
 ```
 
-## Math as functions and as methods
+## Are math operations functions or methods?
 
-Math can be used as functions, like this:
+Math operations can be used as functions, like this:
 
 ```js
 mul(a,b)
@@ -79,12 +86,24 @@ But they can also be used as methods:
 a.mul(b)
 ```
 
+## When to use JS and TSL operations?
+
+Use JS operations when the actual calculation is done right at the time of the processing the TSL function. Such calculations are done by JS.
+Use TSL operation when the actual calculation is to be done by the GPU.
+
+The following expression calculates `b*(c+d)`. The addition is calculated by JS (CPU), the multiplication is calculated by GPU.
+
+```js
+b.mul(c+d);
+```
+
+
 
 <!------------------------>
 ***
 # TSL variables
 
-## `.toVar()` and `.assign()`
+## What are `.toVar()` and `.assign()`?
 
 A complex expression in TSL is like a *tree* that is evaluated whenever it is used. For example, this code:
 
@@ -93,7 +112,7 @@ k = pow(abs(mul(a,10)),5);
 v = vec2(sin(k),cos(k));
 ```
 
-is processed as if *k* is a macros, like this:
+is processed as if *k* is a macro definition, that is substituted like this:
 
 ```js
 v = vec2(sin(pow(abs(mul(a,10)),5)),cos(pow(abs(mul(a,10)),5)));
@@ -106,7 +125,7 @@ k = pow(abs(mul(a,10)),5).toVar();
 v = vec2(sin(k),cos(k));
 ```
 
-However, once a JavaScript variable is declared a TSL variable, its value must be changed via `.assign`:
+Once a JavaScript variable is declared a TSL variable, its value must be changed via `.assign`:
 
 ```js
 k = mul(a,10).toVar();

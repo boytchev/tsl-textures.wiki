@@ -133,7 +133,7 @@ k.assign(pow(abs(k),5));
 v = vec2(sin(k),cos(k));
 ```
 
-Another reason to use `.assign()` is when an element of a variable will be modified:
+Another reason to use `.toVar()` is when an element of a variable will be modified:
 
 ```js
 k = vec2(a,b).toVar();

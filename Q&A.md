@@ -65,13 +65,9 @@ A TSL function is just a constructor of a description of a GPU function. Thus, t
 
 ## Where is `mod`?
 
-There is no `mod` function. It can be implemented by user-defined function:
+There is `mod` function in TSL, although it is not listed in [Three.js Shading Language](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language).
 
-```js
-const mod = tslFn( ([ x, y ]) => {
-   return sub( x, floor( div( x, y ) ).mul( y ) );
-} );
-```
+
 
 ## Are math operations functions or methods?
 

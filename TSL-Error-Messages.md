@@ -22,7 +22,7 @@ a.sub(b)
 ```
 
 
-### THREE.WebGLBackend: 'constructor' : too many arguments / Error while parsing WGSL: no matching constructor for 'func(...)'
+## THREE.WebGLBackend: 'constructor' : too many arguments / Error while parsing WGSL: no matching constructor for 'func(...)'
 
 where `func` is some user-defined function. This error may happen when a vector is passed instead of `float` (or `vec3` instead of `vec2`). 
 
@@ -41,7 +41,7 @@ Error while parsing WGSL: :xx:xx error: no matching constructor for 'mat3x3<f32>
 
 
 
-### Uncaught TypeError: Cannot read properties of null (reading 'build')
+## Uncaught TypeError: Cannot read properties of null (reading 'build')
 
 This error happens when a function is missing some of its parameters.
 

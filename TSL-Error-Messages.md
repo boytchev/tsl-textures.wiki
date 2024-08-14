@@ -38,3 +38,20 @@ If possible run the shader in a WebGPU-enabled browser. WebGPU provides better e
 ```
 Error while parsing WGSL: :xx:xx error: no matching constructor for 'mat3x3<f32>(vec3<f32>, vec3<f32>, vec3<f32>, vec3<f32>, vec3<f32>, vec3<f32>, vec3<f32>, vec3<f32>, vec3<f32>)'
 ```
+
+
+
+### Uncaught TypeError: Cannot read properties of null (reading 'build')
+
+This error happens when a function is missing some of its parameters.
+
+**Example error message:**
+```
+var r = mix(v,u);
+```
+The missing third parameter of `mix` causes the error.
+
+**Solutions:** 
+```js
+var r = mix(v,u,k);
+```

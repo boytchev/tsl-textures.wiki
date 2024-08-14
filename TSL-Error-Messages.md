@@ -27,7 +27,7 @@ a.sub(b)
 where `func` is some user-defined function. This error may happen when a vector is passed instead of `float` (or `vec3` instead of `vec2`). 
 
 **Example error message:**
-```
+```js
 var v = vec3( 0, 0, 0 );
 var rot = mat3( v, v, v, v, v, v, v, v, v );
 ```
@@ -46,7 +46,7 @@ Error while parsing WGSL: :xx:xx error: no matching constructor for 'mat3x3<f32>
 This error happens when a function is missing some of its parameters.
 
 **Example error message:**
-```
+```js
 var r = mix(v,u);
 ```
 The missing third parameter of `mix` causes the error.

@@ -57,6 +57,17 @@ A TSL function is just a constructor of a description of a GPU function. Thus, t
 
 
 
+## Why my TSL code for r167 does not work with r168?
+
+Some of the functions have changed their names. For most of them Three.js prints a reminder in the JS console. These are some of the renamings:
+* tslFn -> Fn
+* elseif -> ElseIf
+* else -> Else
+* cond -> select
+* loop -> Loop
+
+
+
 
 <!------------------------>
 

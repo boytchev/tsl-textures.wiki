@@ -68,6 +68,22 @@ Some of the functions have changed their names. For most of them Three.js prints
 
 
 
+## How to pass a normal vector calculated by a TSL function?
+
+If a TSL function calculates a normal vector, it should be assigned to the material's `normalMode` property. Prior to r169 it was sufficient to multiply the normal vector by the `modelNormalMatrix` matrix. Since r169 the normal vector should be processed by `transformNormalToView(...)` function:
+
+```js
+var myFn = Fn( ( ... ) => {
+   var normal = ...;
+   :
+   return transformNormalToView( normal );
+} );
+ 
+model.material.normalNode = myFn( ... );
+```
+
+
+
 
 <!------------------------>
 
